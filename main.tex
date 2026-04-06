@@ -1,0 +1,174 @@
+\documentclass[12pt]{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[letterpaper,total={6.5in,9in}]{geometry} % Establishes how much space the text takes up, this command creates 1 inch margins around the text.
+\renewcommand{\arraystretch}{1.2} % Helps make tables more readable
+
+\title{Measuring the Latent Heat of Fusion of Water}
+\author{Thu Xuan (Autumn) Le \& Jay Jani \thanks{Iram Ramos, Sergio Ostria}}% Enter your name, and delete your name off the "thanks" portion
+\date{September 13, 2024}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction} % a few paragraphs to a page
+When a substance's state changes, it must release or absorb a certain amount of energy without any change to its temperature. This specific amount of energy is known as the latent heat. More precisely, the heat required to transition a solid to a liquid, or vice versa, is called the latent heat of fusion, denoted by $L_f$. Understanding this is essential in many fields, such as material science, earth sciences, and cryogenics, as it aids in predicting how substances behave in various temperature conditions.
+
+The reason temperature does not change during the process of transitioning from solid to liquid is that it must overcome the molecular forces holding the solid together. For example, in the case of this experiment, the ice absorbs heat to sever the hydrogen bonds between the water molecules. Even though the ice is absorbing heat, the temperature does not change until the ice completely melts. We define the amount of energy required per unit mass of the substance as its latent heat of fusion. Each substance has its own unique $L_f$.
+
+The intent of this experiment was to measure the latent heat of fusion for water by observing the temperature change before and after melting ice in water. With careful consideration of external heat input and mass control of the ice, we aim to compare the experimental result for latent heat of fusion, $L_f$, to the accepted theoretical value of $L_f = 3.34*10^5 \mathrm{J/kg}$.
+
+Our goal is to analyze energy dynamics regarding phase transitions and to corroborate the Law of Conservation of Energy.
+
+\section{Methods} \label{sec:meth} % 2-3 pages
+To experimentally determine the latent heat of fusion of water, we monitored the process of room temperature water and ice reaching thermal equilibrium in a calorimeter. Using the mass and temperature measurements of the water, ice, and calorimeter, we calculated latent heats of fusion of water based on each trial's results.
+\subsection{Derivation for the Latent Heat of Fusion of Water}
+According to the first law of thermodynamics, heat energy is conserved in an isolated system. This is represented by the equation
+$$\Sigma Q = 0,$$
+where the $Q$ terms are in joules (J).
+
+After identifying the various components in the system that absorb or release energy, we rewrote the equation for our specific process:
+$$Q_s+Q_w+Q_i+Q_{melted}+Q_{melt}=0.$$
+$Q_s$ represents the energy absorbed by the surroundings, which was the inner container of the calorimeter. $Q_w$ is the energy released by the room temperature water the ice was initially added to. $Q_i$ represents the energy absorbed by the ice to heat it up to 273.15 K. $Q_{melted}$ stands for the energy being absorbed by the liquid water that came from the melted ice. Finally, $Q_{melt}$ is the energy required for the ice to undergo its phase change from a solid to a liquid. 
+
+In order to isolate the latent heat of fusion of water, we first subtracted $Q_{melt}$ on both sides of the equation, which resulted in
+
+$$Q_s+Q_w+Q_i+Q_{melted}=-Q_{melt}.$$
+Next, we substituted in the heat transfer equation, $Q=mc\Delta T$, with the respective variables for each $Q$ component. In this equation, $m$ is the mass (kg) of the substance, $c$ is the specific heat capacity (J/kg$\cdot$K) of that substance, and $\Delta T$ is the change in temperature (K) of the substance. We substituted the latent heat of fusion equation, $Q=mL_f$, for $Q_{melt}$. For this equation, $m$ is the mass (kg) and $L_f$ is the latent heat of fusion (J/kg) value for that specific substance. Performing these substitutions produced
+$$m_{c}c_{c}(T_{c-f}-T_{w-i})+m_{w}c_{w}(T_{m-f}-T_{w-i})+m_{i}c_{i}(T_{i-f}-T_{i-i})+m_{i}c_{w}(T_{m-f}-T_{i-f})=-m_{i}L_f.$$
+
+Finally, we divided both sides of the equation by $-m_i$ to successfully isolate the $L_f$ variable, which resulted in 
+\begin{equation} 
+\label{eq:lf}
+    L_f=\frac{m_{w}c_{w}(T_{m-f}-T_{w-i})+m_{i}c_{i}(T_{i-f}-T_{i-i})+m_{c}c_{c}(T_{c-f}-T_{w-i})+m_{i}c_{w}(T_{m-f}-T_{i-f})}{-m_{i}}.
+\end{equation}
+With $L_f$ completely isolated, we had a way to calculate the latent heat of fusion of water with the mass and temperature measurements of system's components.
+
+\subsection{Procedure}
+
+To obtain an isolated system to the best of our abilities, we held our experiment in a calorimeter, which has a layer of air that serves as insulation between the system and external surroundings (as shown in Figure \ref{fig:experiment}). As a result, we made the assumption that no heat would enter the system beyond the calorimeter. 
+
+Before adding in any water, we measured and recorded the mass of the inner aluminum container, $m_c$, on a scale. Moreover, we measured and recorded the initial temperature of the ice, $T_{i-i}$, in the cooler it came in with an infrared digital laser thermometer. 
+
+\begin{figure}  
+    \centering
+    \includegraphics[width=0.80\linewidth]{latent heat of fusion experiment.png}
+    \caption{The figure provides a visual of how the calorimeter utilized a layer of air to provide the best insulation for our system. The separation of the inner and outer aluminum container minimizes the amount of energy that escaped the system into its surroundings beyond the walls of the inner container. The figure also demonstrates the overall setup of our experiment with the thermometer connected to the Logger Pro software, which produced plots similar to Figure \ref{fig:logger}.}
+    \label{fig:experiment}
+\end{figure}
+
+The container's mass should not have changed, as we used the same container across each trial. Additionally, we made the assumption that the cooler of ice maintained the same temperature throughout the course of our experiment. As a result, we kept both $m_c$ and $T_{i-i}$ constant across all three trials, which is shown in Table \ref{tab:constant}. Another variable from Equation \ref{eq:lf} we held constant was the final temperature of the ice, $T_{i-f}$. Because we assumed the system was under normal atmospheric pressure, we were able to substitute the standard freezing point of water (273.15 K) for $T_{i-f}$ in our calculations.
+
+\begin{table} [t]
+    \centering
+    \begin{tabular}{|c||c||c|} % # of columns and lines you want
+        \hline
+        \bf{Variable} & \bf{Value} & \bf{Uncertainty}  \\ \hline
+        $m_{c}$ (kg) & 0.05523 & $5\cdot10^{-6}$ \\ \hline
+        $T_{i-i}$ (K) & 269.2 & 0.05 \\ \hline
+        $T_{i-f}$ (K) & 273.15 & - \\ \hline
+      \end{tabular}
+    \caption{The variables in the table above are values we held as constant across each trial. We weighed the mass of the container, $m_{c}$, with a scale that had an uncertainty of $5\cdot10^{-6}$ kg. We measured the initial temperature of the ice, $T_{i-i}$, with a thermometer that had an uncertainty of 0.05 K. We set the final temperature of ice, $T_{i-f}$ as 273.15 K, as this is the standard freezing point of water under normal atmospheric pressure. Because this is an accepted value, there was no uncertainty in acquiring it.}
+    \label{tab:constant}
+\end{table}
+
+We added room temperature water into the inner aluminum container, and recorded the mass of the container with the water inside, $m_{c+w}$. To obtain $m_w$ for Equation \ref{eq:lf}, we used the formula 
+$$m_w=m_{c+w}-m_c.$$ We measured the temperature of the water with a stainless steel temperature probe connected to a Lab Quest device that displayed a graph of temperature (K) versus time (minutes) on the Logger Pro software. An example of Logger Pro's graph can be seen in Figure \ref{fig:logger}.
+
+At the beginning of each trial, we ensured the temperature of the water stabilized on the graph before recording the value as the initial temperature of water, $T_{w-i}$. We assumed that the container and the water inside both reached thermal equilibrium with one another at this stabilized temperature. As a result, we established for each trial that the initial temperature of the water, $T_{w-i}$, was equal to the initial temperature of the container, $T_{c-i}$. Furthermore, we could also establish that the final temperature of the melted ice and water mixture, $T_{m-f}$, was equal to the final temperature of the container, $T_{c-f}$. 
+
+After recording $T_{w-i}$, we zeroed a glass beaker and weighed out the mass of ice, $m_{i}$, that would be added to the water. Then, we quickly dumped the ice out into the water, reinserting the insulated lid and temperature probe. A notable assumption we made was that we successfully completed transferring all the ice from the glass beaker into the calorimeter without any of it melting, getting stuck, or spilling for each trial. 
+
+Once we got got the temperature probe back into the calorimeter, we ran the Logger Pro software to continuously record the temperature over time (as seen in Figure \ref{fig:logger}). During this process of heat transfer, we made sure to continuously stir the mixture to ensure the temperature was consistent throughout the mixture. When the graph of temperature versus time stabilized, we recorded the temperature value as $T_{m-f}$, which was the last value needed to calculate the $L_f$ of water. 
+
+We ran two more trials to calculate two more $L_f$ of water values. At the start of each trial, we dumped out the previous mixture of water and refilled the container with a new batch of water. Furthermore, we would allow the whole system to once again reach thermal equilibrium at room temperature before adding ice into the water. From these three trials, we obtained the values in Table \ref{tab:measured}.
+
+\begin{table} [t] %establish top or bottom placement
+    \centering
+    \begin{tabular}{|l||c||c||c||c|} % # of columns and lines you want
+        \hline
+        & \bf{Trial 1} & \bf{Trial 2} & \bf{Trial 3} & \bf{Uncertainty} \\ \hline
+        \boldmath{$m_{c+w}$} \bf{(kg)} & 0.2168 & 0.2388 & 0.21405 & $5\cdot10^{-6}$ \\ \hline
+        \boldmath{$m_{i}$} \bf{(kg)} & 0.05044 & 0.02818 & 0.05930 & $5\cdot10^{-6}$ \\ \hline
+        \boldmath{$T_{w-i}$} \bf{(K)} & 294.6 & 293.6 & 295.8 & 0.05 \\ \hline
+        \boldmath{$T_{m-f}$} \bf{(K)} & 275.2 & 284.1 & 273.8 & 0.05 \\ \hline
+      \end{tabular}
+    \caption{A table containing measured values from the three trials of the experiment. The values include the mass of the container with water (before the addition of ice), $m_{c+w}$, mass of ice added, $m_{i}$, initial temperature of the water, $T_{w-i}$, and the final temperature of the mixture, $T_{m-f}$. The masses were measured with a scale that had an uncertainty of $5\cdot10^{-6}$ kg. The temperatures were taken with a thermometer that had an uncertainty of 0.05 K.}
+    \label{tab:measured}
+\end{table} 
+
+\begin{table}[b!] %establish top or bottom placement
+    \centering
+    \begin{tabular}{|c||c||c|} % # of columns and lines you want
+        \hline
+        \bf{Variable} & \bf{Material} & \boldmath{$c$} \bf{(J/kg}\boldmath{$\cdot$}\bf{K)} \\ \hline
+        $c_{c}$ & Aluminum & 910 \\ \hline
+        $c_{w}$ & Liquid Water & 4190 \\ \hline
+        $c_{i}$ & Ice & 2100 \\ \hline
+      \end{tabular}
+    \caption{The accepted specific heat capacity, $c$, values in J/kg$\cdot$K for each substance in the experiment that underwent a change in temperature.}
+    \label{tab:specific heat}
+\end{table}
+
+\section{Data Analysis} % 2-3 pages
+
+\begin{figure}[t!]
+    \centering
+    \includegraphics[width=\linewidth]{Screenshot 2024-09-18 231636.png}
+    \caption{Temperature versus time plot of one trial from Logger Pro showing the curve as the water changes temperature. The y-axis represents temperature in kelvin (K), whereas the x-axis shows the time in minutes (min). Initially, the temperature remains steady near 300 K, indicating that the ice had not been added yet. At approximately 36 seconds, the ice was added and prompted a brief sharp decline in water temperature. As time progresses beyond approximately 1 minute, the temperature drops slightly and levels out, indicating the ice has completely melted.}
+    \label{fig:logger}
+\end{figure}
+
+As outlined in Section \ref{sec:meth}, the result of the probe's temperature reading over time is modeled by Figure \ref{fig:logger}. Note that this curve represents the temperature of the water mixture, not the ice. Conversely, if the reading was of the ice, we would observe a completely horizontal line at about the 36 second mark to indicate the phase change.
+
+Using the constants from Table \ref{tab:constant}, the measurements from Table \ref{tab:measured}, and the specific heats from Table \ref{tab:specific heat}, we substituted the measurements for each trial into Equation \ref{eq:lf}, and obtained $$L_f=2.46 \cdot 10^5\:\mathrm{J/kg}\:\pm10^4\:\mathrm{J/kg} \mathrm{.}$$ The measured values are found to consistently underestimate the theoretical accepted value of $3.34 \cdot 10^5 \mathrm{\frac{J}{kg}}$.
+
+We defined the uncertainty in the mean value of the resulting $L_f$ calculation by
+
+\begin{equation} \label{eq:er}
+    e=\frac{\sigma}{\sqrt{N}} \mathrm{,}
+\end{equation}
+where $\sigma$ is the standard deviation of the result of the three trials and N is the total number of trials performed. Our result is shown Figure \ref{fig:plot}. The observed and accepted values do not agree within the uncertainties of the experiment.
+
+The percent difference between the experimental and accepted value for latent heat of fusion was 26.24\%.
+
+\begin{figure} [t]
+    \centering
+    \includegraphics[width=0.8\linewidth]{image.png}
+    \caption{Plot of the mean latent heat of fusion $(L_f)$ from three experimental trials compared to the accepted value. The y-axis represents $L_f$ in joules per kilogram (J/kg), and the x-axis shows the mean experimental value and the accepted value. Error bars indicate the uncertainty in the mean measurement. The experimental value consistently underestimates the accepted latent heat of fusion.}
+    \label{fig:plot}
+\end{figure}
+
+\section{Discussion} % 1 page
+\subsection{Interpretation}
+Our final answer for $L_f$ and its percent difference of 24.24\% from the accepted value demonstrated that our experiment was inaccurate, as the observed and accepted values did not agree within the uncertainties of the experiment (shown in Figure \ref{fig:plot}). Regarding the precision of our experiment, however, we performed decently with $L_f$ values that were consistently around twenty to thirty percent lower than the accepted value. Additional trials and instruments that could measure temperature with a lower uncertainty would have made the overall experiment even more precise.
+\subsection{Sources of Uncertainty}
+For our experiment, we made many assumptions that contributed towards the inaccuracy of our calculated $L_f$ values. A source of random error was  present in the relatively high uncertainty of the thermometers used. Both the infrared digital laser and stainless steel probed thermometers only went as far as the tenths place, affecting both the precision and accuracy of our experiment. This high uncertainty value could make the calculated latent heat either too high or too low. 
+
+A gross personal error was present in our assumption that we successfully transferred the ice completely from the glass beaker to the calorimeter without any of the ice melting, spilling, or getting stuck on the sides of the beaker. This assumption made our $m_i$ value greater than it actually was, resulting in a lower calculated $L_f$ value. 
+
+The largest source of error, however, most likely came from the systematic error produced by the assumption that no heat would enter or leave the system beyond the calorimeter. Because the calorimeter ultimately does not provide a perfectly isolated system for our experiment, we are technically missing a $Q$ value that represents the energy from the environment beyond the calorimeter. Excluding this variable made our calculated $L_f$ value consistently lower than the accepted value.
+
+\subsection{Improvements}
+After completing the experiment to calculate the $L_f$  value of water, we made note of a few improvements that should take place if we or someone else were to recreate this experiment. We would invest in thermometer instruments that have lower uncertainty values to obtain more precise and slightly more accurate data.
+
+Moreover, we would take more care in having our $m_i$ value be more accurate. This could be done by first ensuring there is no spillage during the transfer of ice into the calorimeter. Then, we could take the mass of the glass beaker after pouring the ice to record and subtract the mass of any possible ice or melted ice left behind. This extra step would provide a more accurate value for $m_i$. 
+
+Finally, the biggest improvement that should be made is finding a way to better isolate the heat transfer system away from the outside environment. For example, the utilization of a vacuum chamber would provide greater insulation and better conserve the energy present within the system, providing a greater and consequently more accurate value for $L_f$.   
+
+
+\begin{table}[b!] 
+    \centering
+    \begin{tabular}{|c|c|c|}
+        \hline
+       Section & Primary Author & Primary Editor \\ \hline \hline
+       Introduction & Jay Jani & Autumn Le \\ \hline
+       Methods & Autumn Le & Jay Jani \\ \hline
+       Data Analysis & Jay Jani & Autumn Le \\ \hline
+       Discussion & Autumn Le & Jay Jani \\ \hline
+      \end{tabular}
+    \caption{Breakdown of Report Writing}
+    \label{tab:Breakdown}
+\end{table}
+
+\end{document}
